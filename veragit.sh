@@ -11,7 +11,7 @@ function gitpush_updater() {
 
 
 function gitclone_allrep() {
-    gh repo list radova-packs --limit 1000 --json nameWithOwner -q '.[].nameWithOwner' | tr -d '\r' | while read repo; do gh repo clone "$repo"; done
+    gh repo list $1 --limit 1000 --json nameWithOwner -q '.[].nameWithOwner' | tr -d '\r' | while read repo; do gh repo clone "$repo"; done
 }
 
 function gitpush_version() {
